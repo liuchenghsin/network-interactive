@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unix domain socket｜網路教學</title>
+<meta name="description" content="同一台電腦的兩個程式，也要走網路嗎？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="unix-socket">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 36 / 43 課</span></div></header>
+<main>
+<p class="eyebrow">單元 13　支援大量連線</p>
+<h1>Unix domain socket</h1>
+<p class="lead">同一台電腦的兩個程式，也要走網路嗎？</p>
+<section class="box"><h2>先認識</h2><p>不一定。<b>Unix domain socket</b> 使用與網路 socket 相似的介面，但以<b>檔案路徑</b>代替 IP 與埠號，只能在同一台主機內使用。</p><p>常見例子：Docker 指令透過 <span class="mono">/var/run/docker.sock</span> 與 Docker 背景服務溝通。</p></section>
+<section class="box"><h2>操作：兩條不同的路</h2><div data-sim="uds"></div></section>
+<section class="box"><h2>操作：該用哪一種？</h2><div data-sim="udsuse"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>省去封裝、握手與確認，通常比 127.0.0.1 更有效率。</li><li>可用檔案權限控制誰能連線。能存取 docker.sock，幾乎等於擁有主機的管理權限，不要隨意開放。</li><li><b>邊車（Sidecar）</b>模式：在主程式旁放一個輔助程式，代為處理通訊或監控，兩者就在本機互相溝通。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["Unix domain socket 能連到另一台電腦嗎？", ["能", "不能"], 1, "它只用於同一台主機內的程式。"], ["為什麼 Wireshark 擷取不到它的內容？", ["資料沒有經過網路介面", "資料一定有加密", "速度太快"], 0, "Wireshark 從網路介面擷取封包。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="35-io-multiplexing.html">← I/O 多工與 epoll</a><a class="btn pri" href="37-game-udp.html">下一課：遊戲為什麼常用 UDP →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–5 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/applied.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

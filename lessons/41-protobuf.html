@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>讀懂 Protobuf 的位元組｜網路教學</title>
+<meta name="description" content="一串十六進位數字，怎麼還原成姓名與年齡？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="protobuf">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 41 / 43 課</span></div></header>
+<main>
+<p class="eyebrow">單元 15　資料的表示方式</p>
+<h1>讀懂 Protobuf 的位元組</h1>
+<p class="lead">一串十六進位數字，怎麼還原成姓名與年齡？</p>
+<section class="box"><h2>先認識</h2><p>Protobuf 把每個欄位寫成「<b>標籤 + 內容</b>」。標籤同時記錄欄位編號與類型：</p><p class="mono">標籤 = 欄位編號 × 8 + 類型</p><div class="scroll"><table><tr><th>類型</th><th>用於</th></tr><tr><td>0</td><td>整數、布林值</td></tr><tr><td>1／5</td><td>固定 8／4 個位元組的數值</td></tr><tr><td>2</td><td>文字、內嵌結構等，需要先標示長度</td></tr></table></div></section>
+<section class="box"><h2>操作：逐一解讀位元組</h2><div data-sim="pb"></div></section>
+<section class="box"><h2>操作：小數字用少一點空間</h2><div data-sim="varint"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li><b>不要更改已使用的欄位編號</b>。接收端只認編號，不認名稱；更改名稱則不影響傳送的資料。</li><li>新增欄位要用新的編號，刪除的編號應保留不再使用。</li><li>整數採用 <b>varint</b>：每個位元組用 7 個位元存資料，1 個位元標示後面還有沒有。</li><li>int32 的負數固定占 10 個位元組，常用到負數時應改用 sint32。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["把欄位編號 1 和 3 對調，卻只更新一方，會怎樣？", ["沒有影響", "資料可能解讀錯誤或遺失"], 1, "接收端依編號與類型解讀內容。"], ["標籤值 18 代表什麼？", ["欄位 2、類型 2", "欄位 1、類型 8", "欄位 18"], 0, "18 = 2 × 8 + 2。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="40-serialization.html">← 序列化：XML、JSON 與 Protobuf</a><a class="btn pri" href="42-cdn.html">下一課：CDN 與快取 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–5 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/applied.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

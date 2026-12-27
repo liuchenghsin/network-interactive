@@ -12,7 +12,7 @@
 <header class="top"><div class="in"><a href="./">網路教學</a><span>互動教材</span></div></header>
 <main>
 <h1>網路教學：從一支手機到整個網際網路</h1>
-<p class="lead">基礎篇與進階篇共 12 個單元、33 課，依學習順序排列。每課先看重點，再動手操作，最後用小測驗確認。</p>
+<p class="lead">基礎篇、進階篇與應用篇共 16 個單元、43 課，依學習順序排列。每課先看重點，再動手操作，最後用小測驗確認。</p>
 <div class="box"><b id="count"></b><progress id="bar" value="0" max="1" aria-label="學習進度"></progress><div class="row"><a class="btn pri" id="start" href="lessons/01-network-protocol.html">從第 1 課開始</a></div></div>
 <div id="path">
 <h2 class="part">基礎篇</h2><p>適合初學者，建立網路的整體概念。</p><section class="unit"><p class="eyebrow">單元 1</p><h2>認識網路</h2><p>先弄清楚網路要解決什麼問題，以及各種位址的分工。</p><ol>
@@ -72,9 +72,27 @@
 <li><a href="lessons/32-packet-loss.html" data-id="packet-loss"><span class="no">32</span><span><b>封包在哪裡遺失？</b>對方說「我有回你訊息」，訊息到底去了哪裡？</span><span class="done"></span></a></li>
 <li><a href="lessons/33-final-diagnosis.html" data-id="final-diagnosis"><span class="no">33</span><span><b>整合：網路故障診斷</b>從症狀出發，決定第一步該查什麼。</span><span class="done"></span></a></li>
 </ol></section>
+<h2 class="part">應用篇</h2><p>看看大型服務與線上遊戲，如何運用前面學過的技術。</p><section class="unit"><p class="eyebrow">單元 13</p><h2>支援大量連線</h2><p>伺服器怎麼同時服務成千上萬人，又不讓資料混在一起。</p><ol>
+<li><a href="lessons/34-concurrent-write.html" data-id="concurrent-write"><span class="no">34</span><span><b>多人共用一條連線</b>兩個執行緒同時寫入，訊息會不會混在一起？</span><span class="done"></span></a></li>
+<li><a href="lessons/35-io-multiplexing.html" data-id="io-multiplexing"><span class="no">35</span><span><b>I/O 多工與 epoll</b>一台伺服器，怎麼同時照顧一萬位玩家？</span><span class="done"></span></a></li>
+<li><a href="lessons/36-unix-socket.html" data-id="unix-socket"><span class="no">36</span><span><b>Unix domain socket</b>同一台電腦的兩個程式，也要走網路嗎？</span><span class="done"></span></a></li>
+</ol></section>
+<section class="unit"><p class="eyebrow">單元 14</p><h2>即時遊戲與網路品質</h2><p>延遲比完整更重要時，要怎麼傳送資料。</p><ol>
+<li><a href="lessons/37-game-udp.html" data-id="game-udp"><span class="no">37</span><span><b>遊戲為什麼常用 UDP</b>網路明明沒斷，遊戲畫面為什麼卡住？</span><span class="done"></span></a></li>
+<li><a href="lessons/38-reliable-udp.html" data-id="reliable-udp"><span class="no">38</span><span><b>可靠的 UDP 與前向糾錯</b>不用 TCP，怎麼補回遺失的資料？</span><span class="done"></span></a></li>
+<li><a href="lessons/39-qos.html" data-id="qos"><span class="no">39</span><span><b>QoS：塞車時誰先走</b>有人在下載，你的視訊通話為什麼變卡？</span><span class="done"></span></a></li>
+</ol></section>
+<section class="unit"><p class="eyebrow">單元 15</p><h2>資料的表示方式</h2><p>同一份資料，如何轉成位元組在網路上傳送。</p><ol>
+<li><a href="lessons/40-serialization.html" data-id="serialization"><span class="no">40</span><span><b>序列化：XML、JSON 與 Protobuf</b>不同程式語言寫的程式，怎麼看懂彼此的資料？</span><span class="done"></span></a></li>
+<li><a href="lessons/41-protobuf.html" data-id="protobuf"><span class="no">41</span><span><b>讀懂 Protobuf 的位元組</b>一串十六進位數字，怎麼還原成姓名與年齡？</span><span class="done"></span></a></li>
+</ol></section>
+<section class="unit"><p class="eyebrow">單元 16</p><h2>內容傳遞與整合</h2><p>讓全世界的使用者都能快速取得檔案，再把所學用在一個完整的設計。</p><ol>
+<li><a href="lessons/42-cdn.html" data-id="cdn"><span class="no">42</span><span><b>CDN 與快取</b>用了 CDN，一定會比較快嗎？</span><span class="done"></span></a></li>
+<li><a href="lessons/43-design-game.html" data-id="design-game"><span class="no">43</span><span><b>整合：設計一款線上遊戲</b>把所學組合起來，替每個需求選擇合適的技術。</span><span class="done"></span></a></li>
+</ol></section>
 </div>
 </main>
-<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–5 章，文字與互動圖解為教學用途重新編寫。</footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

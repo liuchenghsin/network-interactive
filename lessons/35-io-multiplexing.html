@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I/O 多工與 epoll｜網路教學</title>
+<meta name="description" content="一台伺服器，怎麼同時照顧一萬位玩家？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="io-multiplexing">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 35 / 43 課</span></div></header>
+<main>
+<p class="eyebrow">單元 13　支援大量連線</p>
+<h1>I/O 多工與 epoll</h1>
+<p class="lead">一台伺服器，怎麼同時照顧一萬位玩家？</p>
+<section class="box"><h2>先認識</h2><p>替每條連線配一個執行緒，會耗費大量記憶體與切換時間。<b>I/O 多工</b>讓一個執行緒同時管理許多連線。</p><div class="scroll"><table><tr><th>作法</th><th>特色</th></tr><tr><td>select</td><td>由核心告知「有人有資料」，但要逐一檢查是誰；通常限 1024 以內</td></tr><tr><td>poll</td><td>取消數量限制，仍要逐一檢查</td></tr><tr><td>epoll（Linux）</td><td>只回報有事件的連線</td></tr></table></div></section>
+<section class="box"><h2>操作：誰有資料？</h2><div data-sim="epoll"></div></section>
+<section class="box"><h2>操作：就緒佇列如何運作</h2><div data-sim="epollflow"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>大量連線、少數活躍時，epoll 的優勢最明顯。</li><li>關鍵在於<b>回呼函式</b>與<b>就緒佇列</b>：資料一到就登記，不必巡視全部連線。紅黑樹則用來管理已登記的連線。</li><li>I/O 多工通常搭配<b>非阻塞</b>模式，避免一條連線卡住其他人。</li><li>macOS 與 BSD 有類似的 kqueue。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["epoll 為什麼適合大量連線？", ["只回報有事件的連線", "替每條連線建立執行緒", "把 TCP 改成 UDP"], 0, "處理量取決於活躍的連線數，而不是總連線數。"], ["I/O 多工搭配阻塞模式讀取，可能有什麼問題？", ["無法加密", "一條沒有資料的連線可能卡住整個執行緒", "埠號會用完"], 1, "改用非阻塞模式，沒有資料時會立刻返回。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="34-concurrent-write.html">← 多人共用一條連線</a><a class="btn pri" href="36-unix-socket.html">下一課：Unix domain socket →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–5 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/applied.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QoS：塞車時誰先走｜網路教學</title>
+<meta name="description" content="有人在下載，你的視訊通話為什麼變卡？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="qos">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 39 / 43 課</span></div></header>
+<main>
+<p class="eyebrow">單元 14　即時遊戲與網路品質</p>
+<h1>QoS：塞車時誰先走</h1>
+<p class="lead">有人在下載，你的視訊通話為什麼變卡？</p>
+<section class="box"><h2>先認識</h2><p>線路的處理能力有限，塞車時必須決定誰先送、誰被丟棄。<b>QoS（服務品質）</b>先將流量<b>分類</b>，放進不同的<b>佇列</b>，再依規則<b>排程</b>。</p><p>IP 標頭中有一個欄位可以標示類別，早期稱為 TOS，現在稱為 <b>DSCP</b>。</p></section>
+<section class="box"><h2>操作：塞車時的選擇</h2><div data-sim="qos"></div></section>
+<section class="box"><h2>操作：安排優先順序</h2><div data-sim="mark"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>QoS 不會讓線路變快，只決定塞車時誰先通過。</li><li>DSCP 是類別代碼，不是數字越大就越優先，實際處理方式由設備的設定決定。</li><li>TCP 或 UDP 不是決定優先順序的固定標準。部分網路會限制大量 UDP，但即時語音雖用 UDP，也常被設為優先。</li><li>服務系統也能借用這個概念：尖峰時先處理重要的請求。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["線路很空時，開啟 QoS 會讓下載變快嗎？", ["會", "通常不會"], 1, "沒有塞車，就不需要排優先順序。"], ["家中視訊常因下載而卡頓，可以怎麼做？", ["在路由器設定 QoS", "更換 DNS 紀錄", "關閉 ARP"], 0, "讓視訊優先，並限制下載占用的頻寬。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="38-reliable-udp.html">← 可靠的 UDP 與前向糾錯</a><a class="btn pri" href="40-serialization.html">下一課：序列化：XML、JSON 與 Protobuf →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–5 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/applied.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

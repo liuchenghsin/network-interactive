@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>序列化：XML、JSON 與 Protobuf｜網路教學</title>
+<meta name="description" content="不同程式語言寫的程式，怎麼看懂彼此的資料？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="serialization">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 40 / 43 課</span></div></header>
+<main>
+<p class="eyebrow">單元 15　資料的表示方式</p>
+<h1>序列化：XML、JSON 與 Protobuf</h1>
+<p class="lead">不同程式語言寫的程式，怎麼看懂彼此的資料？</p>
+<section class="box"><h2>先認識</h2><p><b>序列化</b>把程式中的資料結構轉成可以傳送的位元組，<b>反序列化</b>則是還原。雙方約定相同的格式，就能跨語言溝通。</p><div class="scroll"><table><tr><th>格式</th><th>特色</th></tr><tr><td>XML</td><td>以標籤描述，嚴謹但冗長</td></tr><tr><td>JSON</td><td>簡潔易讀，網頁最常用</td></tr><tr><td>Protobuf</td><td>二進位，體積小，需要定義檔</td></tr></table></div></section>
+<section class="box"><h2>操作：同一份資料的三種寫法</h2><div data-sim="serial"></div></section>
+<section class="box"><h2>操作：該選哪一種？</h2><div data-sim="format"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>文字格式容易閱讀與除錯，二進位格式節省空間與處理時間。</li><li>一般網站使用 JSON 就已足夠，不必為了快一點而犧牲可讀性。</li><li>Protobuf 由定義檔（.proto）自動產生各種語言的程式碼。Thrift 是概念相近的另一種選擇。</li><li>二進位不等於加密，保護內容仍要靠 TLS。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["Protobuf 為什麼比 JSON 小？", ["省去欄位名稱與格式符號", "刪除了部分資料", "資料經過加密"], 0, "欄位以編號代替名稱，數字也採用精簡編碼。"], ["資料看起來是一串看不懂的位元組，就代表安全嗎？", ["是", "不是"], 1, "只要了解格式就能還原，它並沒有加密。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="39-qos.html">← QoS：塞車時誰先走</a><a class="btn pri" href="41-protobuf.html">下一課：讀懂 Protobuf 的位元組 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–5 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/applied.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

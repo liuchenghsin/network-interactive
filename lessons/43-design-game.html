@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>整合：設計一款線上遊戲｜網路教學</title>
+<meta name="description" content="把所學組合起來，替每個需求選擇合適的技術。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="design-game">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 43 / 43 課</span></div></header>
+<main>
+<p class="eyebrow">單元 16　內容傳遞與整合</p>
+<h1>整合：設計一款線上遊戲</h1>
+<p class="lead">把所學組合起來，替每個需求選擇合適的技術。</p>
+<section class="box"><h2>先認識</h2><p>一款線上遊戲會同時用到許多技術：</p><ol><li>更新檔由 <b>CDN</b> 提供下載</li><li>登入與購買走 <b>HTTPS</b></li><li>玩家連到<b>閘道</b>，由 <b>epoll</b> 管理大量連線</li><li>即時狀態以 <b>UDP</b> 傳送，重要事件另外確認</li><li>資料以<b>二進位格式</b>編碼，節省流量</li></ol></section>
+<section class="box"><h2>操作：你是系統設計師</h2><div data-sim="design"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>沒有一種技術適合所有情況，先弄清楚需求，再做選擇。</li><li>常見的取捨：延遲與完整、體積與可讀性、速度與成本。</li><li>先用簡單的作法，實際測量後再改善。</li></ul></section>
+<section class="box"><h2>總測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["多個執行緒同時寫同一條 TCP 連線，主要風險是？", ["訊息片段交錯", "IP 位址改變", "憑證過期"], 0, "一次寫入不等於一整則訊息。"], ["一萬條連線中只有 10 條有資料，epoll 會回報幾條？", ["10", "1,024", "10,000"], 0, "它只回報有事件的連線。"], ["Unix domain socket 用什麼找到對方？", ["檔案路徑", "MAC 位址", "網域名稱"], 0, "因此可以用檔案權限控管。"], ["即時遊戲避免使用 TCP，主要是為了避開？", ["隊頭阻塞", "NAT", "序列化"], 0, "一個封包遺失，會讓後面的資料一起等待。"], ["前向糾錯的代價是？", ["占用更多頻寬", "一定要重傳", "不能用在 UDP"], 0, "它預先多送冗餘資料。"], ["QoS 在什麼時候最有作用？", ["線路塞車時", "線路空閒時", "電腦關機時"], 0, "它決定塞車時誰先通過。"], ["Protobuf 資料中，用什麼辨識欄位？", ["欄位名稱", "欄位編號", "檔案名稱"], 1, "所以不能隨意更改編號。"], ["CDN 命中率很低時，會怎樣？", ["大多要回源，可能更慢", "速度一定最快", "DNS 失效"], 0, "每次都多繞一段，也沒有減輕源站負擔。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="42-cdn.html">← CDN 與快取</a><a class="btn pri" href="../">回到課程首頁</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–5 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/applied.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

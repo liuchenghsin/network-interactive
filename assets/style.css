@@ -74,3 +74,6 @@ td:first-child,th{white-space:nowrap}
 .time em{background:#f59e0b;top:0;bottom:0;width:4px}
 .time u{background:var(--ok);top:0;bottom:0;margin-left:5px;width:4px}
 .part{font-size:26px;margin:34px 0 6px;padding-top:22px;border-top:2px solid var(--line)}
+.slots .alt{background:#ffedd5;border-color:var(--ifc)}
+.meter{height:14px;background:#eef2f8;border-radius:6px;overflow:hidden;margin:4px 0}
+.meter i{display:block;height:100%;background:var(--blue)}

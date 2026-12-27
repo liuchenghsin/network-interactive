@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CDN 與快取｜網路教學</title>
+<meta name="description" content="用了 CDN，一定會比較快嗎？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="cdn">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 42 / 43 課</span></div></header>
+<main>
+<p class="eyebrow">單元 16　內容傳遞與整合</p>
+<h1>CDN 與快取</h1>
+<p class="lead">用了 CDN，一定會比較快嗎？</p>
+<section class="box"><h2>先認識</h2><p><b>CDN（內容傳遞網路）</b>在各地設置節點，保存圖片、影片等檔案的副本，讓使用者就近取得。原始檔案存放的地方稱為<b>源站</b>。</p></section>
+<section class="box"><h2>操作：圖片從哪裡來？</h2><div data-sim="cdn"></div></section>
+<section class="box"><h2>操作：CDN 划算嗎？</h2><div data-sim="hitrate"></div></section>
+<section class="box"><h2>操作：適合放上 CDN 嗎？</h2><div data-sim="cdnfit"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>命中快取才會快；回源時，反而比直接連源站多一段路。</li><li>CDN 看到的通常是<b>遞迴 DNS</b> 的位址，用來推測使用者的位置，不一定準確。有些 CDN 改用任播（Anycast）。</li><li>許多 CDN 用 X-Cache 標頭顯示 HIT 或 MISS，但這不是統一標準。</li><li>更新檔案時，可更改檔名、清除快取；熱門檔案可事先<b>預熱</b>，避免一上線就全部湧向源站。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["CDN 節點上沒有檔案時，會做什麼？", ["回覆 404", "向源站取得並保存一份", "改用 Telnet"], 1, "這個過程稱為回源。"], ["下列哪一種最適合使用 CDN？", ["全球使用者都會下載的更新檔", "每個人不同的帳戶頁面", "內部網路用一次的檔案"], 0, "重複使用率高，使用者又分散各地。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="41-protobuf.html">← 讀懂 Protobuf 的位元組</a><a class="btn pri" href="43-design-game.html">下一課：整合：設計一款線上遊戲 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–5 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/applied.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

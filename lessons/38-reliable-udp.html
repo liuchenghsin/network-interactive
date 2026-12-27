@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>可靠的 UDP 與前向糾錯｜網路教學</title>
+<meta name="description" content="不用 TCP，怎麼補回遺失的資料？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="reliable-udp">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 38 / 43 課</span></div></header>
+<main>
+<p class="eyebrow">單元 14　即時遊戲與網路品質</p>
+<h1>可靠的 UDP 與前向糾錯</h1>
+<p class="lead">不用 TCP，怎麼補回遺失的資料？</p>
+<section class="box"><h2>先認識</h2><p>在 UDP 之上，由應用程式選擇需要的可靠機制，例如序號、確認、重傳與滑動視窗。<b>KCP</b> 就是這類演算法，<b>QUIC</b>（HTTP/3 的基礎）也建立在 UDP 之上。</p><p><b>前向糾錯（FEC）</b>則是預先多送一些冗餘資料，少量遺失時不必等待重傳。</p></section>
+<section class="box"><h2>操作：重傳要等多久？</h2><div data-sim="rto"></div></section>
+<section class="box"><h2>操作：不重傳也能還原</h2><div data-sim="fec"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>KCP 以多用一些頻寬，換取較低的延遲。</li><li>KCP 可以關閉壅塞控制，但所有人都這樣做，網路會更壅塞，使用時要節制。</li><li>在應用層實作的好處：不必更新作業系統就能調整。</li><li>前向糾錯適合延遲高、重傳來不及的情況；冗餘越多，頻寬負擔越大。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["KCP 主要用什麼換取較低的延遲？", ["較多的頻寬", "較長的密碼", "較大的螢幕"], 0, "較積極的重傳，會送出更多封包。"], ["三個資料包加一個 XOR 冗餘包，最多能還原幾個遺失的封包？", ["1 個", "2 個", "3 個"], 0, "遺失兩個以上，就必須重傳或準備更多冗餘。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="37-game-udp.html">← 遊戲為什麼常用 UDP</a><a class="btn pri" href="39-qos.html">下一課：QoS：塞車時誰先走 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–5 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/applied.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

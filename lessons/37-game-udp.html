@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遊戲為什麼常用 UDP｜網路教學</title>
+<meta name="description" content="網路明明沒斷，遊戲畫面為什麼卡住？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="game-udp">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 37 / 43 課</span></div></header>
+<main>
+<p class="eyebrow">單元 14　即時遊戲與網路品質</p>
+<h1>遊戲為什麼常用 UDP</h1>
+<p class="lead">網路明明沒斷，遊戲畫面為什麼卡住？</p>
+<section class="box"><h2>先認識</h2><p>TCP 保證依序交付，只要一個封包遺失，後面的資料就得等它補齊。對即時遊戲來說，<b>舊的位置資訊已經沒有用</b>，等待反而造成卡頓。</p></section>
+<section class="box"><h2>操作：遺失一個封包</h2><div data-sim="hol"></div></section>
+<section class="box"><h2>操作：哪些資料一定要送達？</h2><div data-sim="reliable"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>要求低延遲的遊戲、語音與視訊，常以 UDP 為基礎。</li><li>用 UDP 不代表放棄可靠性：重要的資料，由應用程式自己確認與重傳。</li><li>回合制遊戲、棋牌等不要求毫秒反應的遊戲，使用 TCP 或 WebSocket 也很合適。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["TCP 的隊頭阻塞是指？", ["前面的資料沒補齊，後面的要等", "伺服器排隊關機", "DNS 查詢太多"], 0, "因為 TCP 保證依序交付。"], ["遊戲使用 UDP，購買道具的訊息該怎麼處理？", ["遺失就算了", "由應用程式確認並重傳", "改成廣播"], 1, "可靠性可以在應用層依需要加上。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="36-unix-socket.html">← Unix domain socket</a><a class="btn pri" href="38-reliable-udp.html">下一課：可靠的 UDP 與前向糾錯 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–5 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/applied.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

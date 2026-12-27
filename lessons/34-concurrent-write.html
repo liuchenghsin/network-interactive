@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多人共用一條連線｜網路教學</title>
+<meta name="description" content="兩個執行緒同時寫入，訊息會不會混在一起？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="concurrent-write">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 34 / 43 課</span></div></header>
+<main>
+<p class="eyebrow">單元 13　支援大量連線</p>
+<h1>多人共用一條連線</h1>
+<p class="lead">兩個執行緒同時寫入，訊息會不會混在一起？</p>
+<section class="box"><h2>先認識</h2><p>大型遊戲常在玩家與遊戲伺服器之間放置<b>閘道</b>：隱藏後方伺服器的位址，並讓許多玩家<b>共用</b>少數幾條連線。於是，多個執行緒可能同時寫入同一個 socket。</p><p>核心在每次寫入時會加鎖，程式不會當掉。但鎖只保護<b>一次寫入</b>，不保證<b>一整則訊息</b>。</p></section>
+<section class="box"><h2>操作：同時寫入</h2><div data-sim="race"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>TCP 沒有訊息邊界，一則訊息可能分成好幾次才寫完。</li><li>建議作法：訊息先放進佇列，由單一執行緒負責寫入。讀取也相同，由單一執行緒讀取並切出完整訊息。</li><li>UDP 的每個資料包都是完整的，但送達順序不固定。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["核心已經替 socket 加鎖，多執行緒寫 TCP 就不會出錯嗎？", ["不會出錯", "訊息仍可能交錯"], 1, "鎖只保護每一次寫入，不保護整則訊息。"], ["多個執行緒要共用一條 TCP 連線，建議怎麼做？", ["放進佇列，由單一執行緒寫入", "各自同時寫入", "關閉 Nagle 演算法"], 0, "這樣每則訊息都會完整送出，才輪到下一則。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="33-final-diagnosis.html">← 整合：網路故障診斷</a><a class="btn pri" href="35-io-multiplexing.html">下一課：I/O 多工與 epoll →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–5 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/applied.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>
