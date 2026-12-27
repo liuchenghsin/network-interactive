@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>公開金鑰的原理｜網路教學</title>
+<meta name="description" content="用公開金鑰加密，為什麼不能用公開金鑰解密？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="public-key">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 27 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 11　安全通訊</p>
+<h1>公開金鑰的原理</h1>
+<p class="lead">用公開金鑰加密，為什麼不能用公開金鑰解密？</p>
+<section class="box"><h2>先認識</h2><ul><li><b>對稱加密</b>：加密與解密使用同一把金鑰，速度快，但要先安全地共享金鑰。</li><li><b>非對稱加密</b>：一對金鑰，公開金鑰可以給任何人，私密金鑰只有自己保管。</li></ul></section>
+<section class="box"><h2>操作：用小數字體驗 RSA</h2><div data-sim="rsa"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>公開金鑰加密 → 只有對應的私密金鑰能解密。</li><li>私密金鑰簽章 → 任何人都能用公開金鑰驗證。簽章用來證明來源與完整性，不是用來保密。</li><li>非對稱運算較慢，通常只用來協商金鑰與驗證身分。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["想讓只有小明看得懂，應該用誰的哪把金鑰加密？", ["自己的私密金鑰", "小明的公開金鑰", "小明的私密金鑰"], 1, "只有小明擁有對應的私密金鑰。"], ["數位簽章主要提供什麼？", ["保密內容", "確認來源與內容未被竄改", "加快下載"], 1, "任何人都能用公開金鑰驗證，因此不能保密。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="26-realtime.html">← HTTP、RPC 與 WebSocket</a><a class="btn pri" href="28-tls.html">下一課：HTTPS、TLS 與憑證 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

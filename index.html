@@ -12,10 +12,10 @@
 <header class="top"><div class="in"><a href="./">網路教學</a><span>互動教材</span></div></header>
 <main>
 <h1>網路教學：從一支手機到整個網際網路</h1>
-<p class="lead">六個單元、14 課，依學習順序排列。每課先看重點，再動手操作，最後用小測驗確認。</p>
+<p class="lead">基礎篇與進階篇共 12 個單元、33 課，依學習順序排列。每課先看重點，再動手操作，最後用小測驗確認。</p>
 <div class="box"><b id="count"></b><progress id="bar" value="0" max="1" aria-label="學習進度"></progress><div class="row"><a class="btn pri" id="start" href="lessons/01-network-protocol.html">從第 1 課開始</a></div></div>
 <div id="path">
-<section class="unit"><p class="eyebrow">單元 1</p><h2>認識網路</h2><p>先弄清楚網路要解決什麼問題，以及各種位址的分工。</p><ol>
+<h2 class="part">基礎篇</h2><p>適合初學者，建立網路的整體概念。</p><section class="unit"><p class="eyebrow">單元 1</p><h2>認識網路</h2><p>先弄清楚網路要解決什麼問題，以及各種位址的分工。</p><ol>
 <li><a href="lessons/01-network-protocol.html" data-id="network-protocol"><span class="no">1</span><span><b>網路與通訊協定</b>手機連上 Wi-Fi，為什麼還是打不開網頁？</span><span class="done"></span></a></li>
 <li><a href="lessons/02-ip-mac-port.html" data-id="ip-mac-port"><span class="no">2</span><span><b>IP、MAC 與 Port</b>一份資料要送對地方，需要回答三個不同的問題。</span><span class="done"></span></a></li>
 <li><a href="lessons/03-layers.html" data-id="layers"><span class="no">3</span><span><b>TCP/IP 四層與 OSI 七層</b>把複雜的工作分層，每一層只處理自己的問題。</span><span class="done"></span></a></li>
@@ -41,9 +41,40 @@
 <li><a href="lessons/13-wireshark.html" data-id="wireshark"><span class="no">13</span><span><b>用 Wireshark 判讀封包</b>從封包順序與時間差，推測問題出在哪裡。</span><span class="done"></span></a></li>
 <li><a href="lessons/14-https-case.html" data-id="https-case"><span class="no">14</span><span><b>整合：第一次連到 HTTPS 網站</b>把前面學過的內容，排成一次完整的連線。</span><span class="done"></span></a></li>
 </ol></section>
+<h2 class="part">進階篇</h2><p>完成基礎篇後，深入 TCP、網頁、安全與故障診斷。</p><section class="unit"><p class="eyebrow">單元 7</p><h2>連線的建立與結束</h2><p>深入 TCP：連線怎麼建立、怎麼結束，又為什麼會失敗。</p><ol>
+<li><a href="lessons/15-socket.html" data-id="socket"><span class="no">15</span><span><b>Socket 與四元組</b>同一個 443 埠，怎麼同時服務成千上萬人？</span><span class="done"></span></a></li>
+<li><a href="lessons/16-handshake-queue.html" data-id="handshake-queue"><span class="no">16</span><span><b>三次握手與連線佇列</b>程式還沒呼叫 accept()，連線能建立嗎？</span><span class="done"></span></a></li>
+<li><a href="lessons/17-teardown.html" data-id="teardown"><span class="no">17</span><span><b>四次揮手與連線狀態</b>為什麼關閉連線比建立連線多一步？</span><span class="done"></span></a></li>
+<li><a href="lessons/18-connection-failure.html" data-id="connection-failure"><span class="no">18</span><span><b>連不上的四種原因與 RST</b>都是連不上，封包看起來卻不一樣。</span><span class="done"></span></a></li>
+</ol></section>
+<section class="unit"><p class="eyebrow">單元 8</p><h2>資料的切割與流動</h2><p>send() 之後，資料經過哪些緩衝區，又怎麼被切開與還原。</p><ol>
+<li><a href="lessons/19-buffer-window.html" data-id="buffer-window"><span class="no">19</span><span><b>緩衝區與流量控制</b>send() 成功，代表對方收到了嗎？</span><span class="done"></span></a></li>
+<li><a href="lessons/20-message-boundary.html" data-id="message-boundary"><span class="no">20</span><span><b>黏包與訊息邊界</b>明明傳了三則訊息，為什麼黏成一串？</span><span class="done"></span></a></li>
+<li><a href="lessons/21-mtu-mss.html" data-id="mtu-mss"><span class="no">21</span><span><b>MTU、MSS 與分段</b>IP 層已經會分片，TCP 為什麼還要分段？</span><span class="done"></span></a></li>
+</ol></section>
+<section class="unit"><p class="eyebrow">單元 9</p><h2>自動設定與名稱查詢</h2><p>打開網頁之前，電腦先取得 IP，再查出網站的位址。</p><ol>
+<li><a href="lessons/22-dhcp.html" data-id="dhcp"><span class="no">22</span><span><b>DHCP 如何取得 IP</b>剛接上網路的電腦，連自己的 IP 都不知道，要怎麼開口？</span><span class="done"></span></a></li>
+<li><a href="lessons/23-dns.html" data-id="dns"><span class="no">23</span><span><b>DNS 階層與快取</b>全世界的網址這麼多，為什麼查詢還這麼快？</span><span class="done"></span></a></li>
+</ol></section>
+<section class="unit"><p class="eyebrow">單元 10</p><h2>網頁與應用層協定</h2><p>讀懂網址、狀態碼，並替不同需求選擇合適的協定。</p><ol>
+<li><a href="lessons/24-http.html" data-id="http"><span class="no">24</span><span><b>網址、請求與狀態碼</b>按下 Enter 後，瀏覽器究竟送出了什麼？</span><span class="done"></span></a></li>
+<li><a href="lessons/25-gateway-502.html" data-id="gateway-502"><span class="no">25</span><span><b>反向代理與 502、504</b>網站顯示 502，伺服器紀錄裡卻什麼都沒有。</span><span class="done"></span></a></li>
+<li><a href="lessons/26-realtime.html" data-id="realtime"><span class="no">26</span><span><b>HTTP、RPC 與 WebSocket</b>伺服器有新消息，要怎麼主動告訴網頁？</span><span class="done"></span></a></li>
+</ol></section>
+<section class="unit"><p class="eyebrow">單元 11</p><h2>安全通訊</h2><p>加密如何保護資料，又如何確認對方的身分。</p><ol>
+<li><a href="lessons/27-public-key.html" data-id="public-key"><span class="no">27</span><span><b>公開金鑰的原理</b>用公開金鑰加密，為什麼不能用公開金鑰解密？</span><span class="done"></span></a></li>
+<li><a href="lessons/28-tls.html" data-id="tls"><span class="no">28</span><span><b>HTTPS、TLS 與憑證</b>怎麼確定對方真的是那個網站？</span><span class="done"></span></a></li>
+<li><a href="lessons/29-ssh.html" data-id="ssh"><span class="no">29</span><span><b>Telnet 與 SSH</b>遠端登入時，途中的人看得到你的密碼嗎？</span><span class="done"></span></a></li>
+</ol></section>
+<section class="unit"><p class="eyebrow">單元 12</p><h2>路徑、遺失與診斷</h2><p>把全部觀念用在真實的故障上。</p><ol>
+<li><a href="lessons/30-loopback.html" data-id="loopback"><span class="no">30</span><span><b>127.0.0.1 與 0.0.0.0</b>拔掉網路線，還能 ping 通 127.0.0.1 嗎？</span><span class="done"></span></a></li>
+<li><a href="lessons/31-ecmp.html" data-id="ecmp"><span class="no">31</span><span><b>能 ping 通，TCP 就一定通嗎？</b>同一個目的地，封包可能走不同的路。</span><span class="done"></span></a></li>
+<li><a href="lessons/32-packet-loss.html" data-id="packet-loss"><span class="no">32</span><span><b>封包在哪裡遺失？</b>對方說「我有回你訊息」，訊息到底去了哪裡？</span><span class="done"></span></a></li>
+<li><a href="lessons/33-final-diagnosis.html" data-id="final-diagnosis"><span class="no">33</span><span><b>整合：網路故障診斷</b>從症狀出發，決定第一步該查什麼。</span><span class="done"></span></a></li>
+</ol></section>
 </div>
 </main>
-<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–2 章，文字與互動圖解為教學用途重新編寫。</footer>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
 <script src="assets/app.js"></script>
 </body>
 </html>

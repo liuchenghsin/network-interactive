@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>整合：網路故障診斷｜網路教學</title>
+<meta name="description" content="從症狀出發，決定第一步該查什麼。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="final-diagnosis">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 33 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 12　路徑、遺失與診斷</p>
+<h1>整合：網路故障診斷</h1>
+<p class="lead">從症狀出發，決定第一步該查什麼。</p>
+<section class="box"><h2>先認識</h2><p>由近到遠、由下往上檢查，可以避免亂猜：</p><ol><li>本機設定：有沒有 IP、閘道與 DNS？</li><li>同網段與閘道能否連通？</li><li>名稱查詢是否正常？</li><li>TCP 埠號能否連線？是逾時還是被拒絕？</li><li>TLS 憑證是否有效？</li><li>HTTP 狀態碼與伺服器紀錄說了什麼？</li></ol></section>
+<section class="box"><h2>操作：從症狀找原因</h2><div data-sim="diagnose"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>一次只改變一項條件，才能確認原因。</li><li>「逾時」與「被拒絕」是不同的線索。</li><li>記下時間、IP、埠號與錯誤訊息，別人才能協助你。</li></ul></section>
+<section class="box"><h2>總測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["連線被拒絕（RST）與逾時相比，多告訴你什麼？", ["有設備回應了你", "DNS 故障", "對方使用 UDP"], 0, "通常表示主機可達，但該埠號沒有服務；也可能是防火牆主動拒絕。"], ["程式一次讀到兩則黏在一起的訊息，應該？", ["改用更快的網路", "定義訊息邊界", "增加 MTU"], 1, "TCP 是位元組流，邊界由應用層定義。"], ["HTTPS 憑證主要用來確認？", ["網站身分", "網站內容是否正確", "下載速度"], 0, "憑證把網域名稱與公開金鑰連結起來。"], ["DHCP 第一次取得 IP 的正確順序是？", ["Offer → Discover → ACK → Request", "Discover → Offer → Request → ACK", "Request → ACK → Discover → Offer"], 1, "記住 DORA。"], ["UDP 資料過大而被 IP 分片，遺失一片時會？", ["只重傳那一片", "整個資料包無法重組"], 1, "IP 不會重傳，若需要重送，由應用程式負責整份重傳。"], ["HTTP 502 應該優先查看哪裡的紀錄？", ["閘道", "使用者的螢幕設定", "根 DNS"], 0, "502 通常由閘道產生。"], ["主動關閉連線的一方，最後會停留在？", ["CLOSE_WAIT", "TIME_WAIT", "LISTEN"], 1, "等待 2MSL 後才完全關閉。"], ["伺服器監聽 127.0.0.1，其他電腦連得到嗎？", ["連得到", "連不到"], 1, "127.0.0.1 只代表本機。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="32-packet-loss.html">← 封包在哪裡遺失？</a><a class="btn pri" href="../">回到課程首頁</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

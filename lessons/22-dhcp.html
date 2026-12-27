@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DHCP 如何取得 IP｜網路教學</title>
+<meta name="description" content="剛接上網路的電腦，連自己的 IP 都不知道，要怎麼開口？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="dhcp">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 22 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 9　自動設定與名稱查詢</p>
+<h1>DHCP 如何取得 IP</h1>
+<p class="lead">剛接上網路的電腦，連自己的 IP 都不知道，要怎麼開口？</p>
+<section class="box"><h2>先認識</h2><p>DHCP 用四個步驟取得設定，可用 <b>DORA</b> 記憶：Discover、Offer、Request、ACK。</p><p>此時還不知道伺服器在哪裡，需要廣播，所以使用 UDP，而不是必須先建立連線的 TCP。</p></section>
+<section class="box"><h2>操作：向 DHCP 租用 IP</h2><div data-sim="dhcpflow"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>Offer 只是提議，收到 ACK 才算租用成功。</li><li>Request 會告知所有伺服器最後選擇了誰。</li><li>同網段出現兩台 DHCP，或有人手動設定 IP，都可能造成位址衝突。</li><li>DHCP 也會提供遮罩、閘道與 DNS。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["為什麼收到 Offer 後還要送 Request？", ["可能有多台伺服器，需要告知選擇了誰", "為了加密", "為了查 MAC"], 0, "其他伺服器會收回自己提議的位址。"], ["DHCP 為什麼使用 UDP？", ["UDP 有加密", "開始時不知道伺服器位址，需要廣播", "UDP 保證送達"], 1, "TCP 必須先與特定對象建立連線，無法廣播。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="21-mtu-mss.html">← MTU、MSS 與分段</a><a class="btn pri" href="23-dns.html">下一課：DNS 階層與快取 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

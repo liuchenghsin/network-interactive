@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>反向代理與 502、504｜網路教學</title>
+<meta name="description" content="網站顯示 502，伺服器紀錄裡卻什麼都沒有。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="gateway-502">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 25 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 10　網頁與應用層協定</p>
+<h1>反向代理與 502、504</h1>
+<p class="lead">網站顯示 502，伺服器紀錄裡卻什麼都沒有。</p>
+<section class="box"><h2>先認識</h2><p>大型網站常在應用程式前放置<b>反向代理</b>（例如 Nginx）。它對外接收請求，再分配給後方多台伺服器，達到<b>負載平衡</b>。</p></section>
+<section class="box"><h2>操作：錯誤是誰產生的？</h2><div data-sim="gateway5"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>502：閘道得不到有效的回應，常見於應用程式當掉或太早斷線。</li><li>504：閘道等待逾時。</li><li>500 通常由應用程式自己回覆，502 與 504 通常由閘道產生。</li><li>排查 502：先看閘道紀錄，再看應用程式是否重啟、轉發位址是否正確。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["502 通常由誰產生？", ["瀏覽器", "閘道或反向代理", "DNS"], 1, "它收不到後端的有效回應，才回覆 502。"], ["應用程式還在執行，但超過閘道的等待時間，會得到？", ["404", "504", "206"], 1, "504 Gateway Timeout。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="24-http.html">← 網址、請求與狀態碼</a><a class="btn pri" href="26-realtime.html">下一課：HTTP、RPC 與 WebSocket →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

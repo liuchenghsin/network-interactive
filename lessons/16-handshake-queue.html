@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三次握手與連線佇列｜網路教學</title>
+<meta name="description" content="程式還沒呼叫 accept()，連線能建立嗎？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="handshake-queue">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 16 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 7　連線的建立與結束</p>
+<h1>三次握手與連線佇列</h1>
+<p class="lead">程式還沒呼叫 accept()，連線能建立嗎？</p>
+<section class="box"><h2>先認識</h2><p>伺服器呼叫 listen() 後，核心會管理兩種佇列：</p><ul><li><b>半連線佇列</b>：已收到 SYN，等待最後的 ACK</li><li><b>全連線佇列</b>：握手完成，等待程式 accept()</li></ul></section>
+<section class="box"><h2>操作：讓佇列滿出來</h2><div data-sim="queue"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>握手由核心完成，accept() 只負責取出連線。</li><li>全連線佇列滿了，通常代表程式處理得太慢。</li><li>SYN cookies 可在佇列滿時繼續服務，減輕 SYN Flood 的影響。</li><li>少見情況：兩端同時互相發出 SYN，也能建立連線，過程會用到四個封包。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["伺服器程式尚未呼叫 accept()，三次握手能完成嗎？", ["能", "不能"], 0, "握手由核心處理，完成後先放進全連線佇列。"], ["SYN Flood 主要塞滿哪裡？", ["DNS 快取", "半連線佇列", "ARP 快取"], 1, "大量偽造的 SYN 不會回 ACK，半連線一直占著位置。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="15-socket.html">← Socket 與四元組</a><a class="btn pri" href="17-teardown.html">下一課：四次揮手與連線狀態 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

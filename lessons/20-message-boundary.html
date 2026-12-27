@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黏包與訊息邊界｜網路教學</title>
+<meta name="description" content="明明傳了三則訊息，為什麼黏成一串？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="message-boundary">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 20 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 8　資料的切割與流動</p>
+<h1>黏包與訊息邊界</h1>
+<p class="lead">明明傳了三則訊息，為什麼黏成一串？</p>
+<section class="box"><h2>先認識</h2><p>TCP 傳送的是<b>位元組流</b>，像水管裡的水，不會標示「一則訊息到這裡結束」。UDP 則保留每個資料包的邊界。</p></section>
+<section class="box"><h2>操作：把訊息還原回來</h2><div data-sim="sticky"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>「黏包」不是 TCP 出錯，而是程式沒有定義訊息邊界。</li><li>常用方法：固定長度、分隔符號、在開頭標示長度。</li><li>關閉 Nagle 演算法（TCP_NODELAY）能減少延遲，但不能解決黏包。</li><li>HTTP 以 Content-Length 或分塊編碼標示內容長度。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["關閉 Nagle 演算法，就不會黏包嗎？", ["對", "不對"], 1, "接收端太慢讀取時，多則訊息仍會累積在接收緩衝區。"], ["為什麼 UDP 沒有黏包問題？", ["UDP 比較快", "每個資料包都有自己的邊界", "UDP 會加密"], 1, "正常情況下，一次接收對應一個資料包。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="19-buffer-window.html">← 緩衝區與流量控制</a><a class="btn pri" href="21-mtu-mss.html">下一課：MTU、MSS 與分段 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

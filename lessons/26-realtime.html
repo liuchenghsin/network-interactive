@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTTP、RPC 與 WebSocket｜網路教學</title>
+<meta name="description" content="伺服器有新消息，要怎麼主動告訴網頁？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="realtime">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 26 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 10　網頁與應用層協定</p>
+<h1>HTTP、RPC 與 WebSocket</h1>
+<p class="lead">伺服器有新消息，要怎麼主動告訴網頁？</p>
+<section class="box"><h2>先認識</h2><p>在 HTTP/1.1 中，通常是用戶端問、伺服器才答。想要即時更新，有三種常見作法：不斷詢問、讓伺服器晚點回答，或改用能雙向傳送的 <b>WebSocket</b>。</p><p><b>RPC</b>（遠端程序呼叫）則是一種呼叫方式：讓呼叫另一台主機的功能，用起來像本地函式。</p></section>
+<section class="box"><h2>操作：比較三種即時更新</h2><div data-sim="push"></div></section>
+<section class="box"><h2>操作：該選哪一種？</h2><div data-sim="choose"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>WebSocket 以 HTTP 請求開始，伺服器回 <b>101</b> 後切換協定。</li><li>WebSocket 與程式用的 socket 是兩回事。</li><li>RPC 不是單一協定；gRPC 底層使用 HTTP/2。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["WebSocket 升級成功時，伺服器回覆哪個狀態碼？", ["101", "200", "404"], 0, "101 Switching Protocols，代表切換協定。"], ["掃碼登入只需等待一次結果，又想減少請求次數，適合？", ["長輪詢", "重新整理網頁", "telnet"], 0, "伺服器有結果才回覆，一次請求可等待較久。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="25-gateway-502.html">← 反向代理與 502、504</a><a class="btn pri" href="27-public-key.html">下一課：公開金鑰的原理 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

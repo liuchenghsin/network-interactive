@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>127.0.0.1 與 0.0.0.0｜網路教學</title>
+<meta name="description" content="拔掉網路線，還能 ping 通 127.0.0.1 嗎？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="loopback">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 30 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 12　路徑、遺失與診斷</p>
+<h1>127.0.0.1 與 0.0.0.0</h1>
+<p class="lead">拔掉網路線，還能 ping 通 127.0.0.1 嗎？</p>
+<section class="box"><h2>先認識</h2><p>可以。<b>127.0.0.1</b> 是回送位址，資料在作業系統內部繞一圈就回來，不經過實體網路卡。</p><div class="scroll"><table><tr><th>名稱</th><th>意思</th></tr><tr><td>127.0.0.1</td><td>這台電腦自己</td></tr><tr><td>localhost</td><td>主機名稱，通常對應到 127.0.0.1 或 IPv6 的 ::1</td></tr><tr><td>0.0.0.0</td><td>監聽時代表「本機所有 IPv4 位址」</td></tr></table></div></section>
+<section class="box"><h2>操作：為什麼別人連不到？</h2><div data-sim="listen"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>從本機連自己的區域網路 IP，也不會真的送到線路上。</li><li>0.0.0.0 用於監聽，不應當作連線的目的位址。</li><li>開發測試只供自己使用時，監聽 127.0.0.1 較安全。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["ping 127.0.0.1 成功，能證明什麼？", ["可以上網", "本機的網路軟體基本正常", "路由器正常"], 1, "封包沒有離開電腦，無法證明外部連線。"], ["希望同教室的電腦也能連到你的程式，可監聽？", ["127.0.0.1", "0.0.0.0"], 1, "也可以直接監聽區域網路 IP。記得只開放必要的埠號。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="29-ssh.html">← Telnet 與 SSH</a><a class="btn pri" href="31-ecmp.html">下一課：能 ping 通，TCP 就一定通嗎？ →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

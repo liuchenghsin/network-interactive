@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNS 階層與快取｜網路教學</title>
+<meta name="description" content="全世界的網址這麼多，為什麼查詢還這麼快？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="dns">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 23 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 9　自動設定與名稱查詢</p>
+<h1>DNS 階層與快取</h1>
+<p class="lead">全世界的網址這麼多，為什麼查詢還這麼快？</p>
+<section class="box"><h2>先認識</h2><p>網域名稱由右到左分層。<span class="mono">www.example.com</span> 依序是根、<span class="mono">.com</span>、<span class="mono">example.com</span>，最後是 <span class="mono">www</span>。</p><div class="scroll"><table><tr><th>查詢方式</th><th>意思</th></tr><tr><td>遞迴查詢</td><td>「請幫我查到最後的答案」</td></tr><tr><td>迭代查詢</td><td>「不知道的話，告訴我該問誰」</td></tr></table></div></section>
+<section class="box"><h2>操作：觀察快取的威力</h2><div data-sim="dnstree"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>分層讓資料分散管理，快取讓大部分查詢不必從頭開始。</li><li>IPv4 根伺服器有 13 個位址，但實際主機分布全球。它們以<b>任播（Anycast）</b>共用位址，由路由導向較合適的節點。</li><li>DNS 多用 UDP，回應太大或特定用途時改用 TCP。早期 UDP 上限是 512 位元組，現在可用 EDNS 放寬。</li><li>紀錄類型：A（IPv4）、AAAA（IPv6）、CNAME（別名）、MX（郵件）。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["13 個 IPv4 根伺服器位址，代表全球只有 13 台主機嗎？", ["是", "不是"], 1, "每個位址背後都有多台主機，透過任播共用。"], ["電腦請遞迴 DNS 直接回覆最終答案，這是哪種查詢？", ["遞迴查詢", "迭代查詢"], 0, "遞迴 DNS 再以迭代方式逐層詢問。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="22-dhcp.html">← DHCP 如何取得 IP</a><a class="btn pri" href="24-http.html">下一課：網址、請求與狀態碼 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

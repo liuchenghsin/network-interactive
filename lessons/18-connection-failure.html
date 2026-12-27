@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>連不上的四種原因與 RST｜網路教學</title>
+<meta name="description" content="都是連不上，封包看起來卻不一樣。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="connection-failure">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 18 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 7　連線的建立與結束</p>
+<h1>連不上的四種原因與 RST</h1>
+<p class="lead">都是連不上，封包看起來卻不一樣。</p>
+<section class="box"><h2>先認識</h2><p><b>RST</b> 用來立即中止或拒絕連線，常見於三種情況：埠號沒有服務、程式已關閉連線卻仍收到資料、接收緩衝區還有資料未讀就 close()。</p></section>
+<section class="box"><h2>操作：四種連線失敗</h2><div data-sim="connfail"></div></section>
+<section class="box"><h2>操作：只看封包，猜原因</h2><div data-sim="guess"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>很快得到 RST：主機有回應，但埠號沒有服務。</li><li>一直沒有回應：可能是防火牆、路徑故障或目的不存在。</li><li>不是收到 RST 就一定斷線：序號不在接收視窗內的 RST 會被忽略，這能降低偽造 RST 的風險。</li><li>檢查碼（checksum）錯誤的封包會被直接丟棄，不會回 RST。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["連線立刻出現「Connection refused」，最可能是？", ["埠號沒有程式監聽", "目的 IP 在外部且不存在", "網頁內容太大"], 0, "對方回覆了 RST。"], ["連到同網段不存在的 IP，抓得到 SYN 嗎？", ["抓得到", "通常抓不到"], 1, "查不到 MAC，SYN 無法組成訊框，只看得到 ARP。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="17-teardown.html">← 四次揮手與連線狀態</a><a class="btn pri" href="19-buffer-window.html">下一課：緩衝區與流量控制 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

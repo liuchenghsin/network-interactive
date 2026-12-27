@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>封包在哪裡遺失？｜網路教學</title>
+<meta name="description" content="對方說「我有回你訊息」，訊息到底去了哪裡？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="packet-loss">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 32 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 12　路徑、遺失與診斷</p>
+<h1>封包在哪裡遺失？</h1>
+<p class="lead">對方說「我有回你訊息」，訊息到底去了哪裡？</p>
+<section class="box"><h2>先認識</h2><p>封包從送出到讀取，沿途每一站都可能遺失：</p><div class="scroll"><table><tr><th>位置</th><th>常見原因</th></tr><tr><td>連線佇列</td><td>程式來不及 accept()</td></tr><tr><td>傳送排程、網路卡</td><td>流量超過佇列或網卡能力</td></tr><tr><td>途中的路由器</td><td>鏈路壅塞或故障</td></tr><tr><td>接收緩衝區</td><td>程式太慢讀取</td></tr></table></div></section>
+<section class="box"><h2>操作：判讀 mtr 報告</h2><div data-sim="mtr"></div></section>
+<section class="box"><h2>操作：TCP 可靠，訊息就不會遺失嗎？</h2><div data-sim="appack"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>mtr 結合 ping 與 traceroute，可看出每一站的遺失率。</li><li>先看最後一站：最後是 0%，中間的高遺失率通常只是該節點限制回覆。</li><li>TCP 保證的是傳輸層的可靠交付；程式是否處理完成，要由應用層自己確認。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["mtr 中間一站遺失 100%，最後一站 0%，代表？", ["路徑中斷", "該站可能不回應探測", "目的主機關機"], 1, "最後一站收得到，表示封包有通過。"], ["收到 TCP ACK，能確定對方的 App 已處理訊息嗎？", ["能", "不能"], 1, "ACK 只代表對方的 TCP 收到了資料。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="31-ecmp.html">← 能 ping 通，TCP 就一定通嗎？</a><a class="btn pri" href="33-final-diagnosis.html">下一課：整合：網路故障診斷 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

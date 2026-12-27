@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>能 ping 通，TCP 就一定通嗎？｜網路教學</title>
+<meta name="description" content="同一個目的地，封包可能走不同的路。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="ecmp">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 31 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 12　路徑、遺失與診斷</p>
+<h1>能 ping 通，TCP 就一定通嗎？</h1>
+<p class="lead">同一個目的地，封包可能走不同的路。</p>
+<section class="box"><h2>先認識</h2><p>路由器選路時，依序比較前綴長度、路由來源的優先順序與路徑成本。全部相同時，可用<b>等價多路徑（ECMP）</b>同時使用多條路。</p><p>為避免亂序，路由器通常依<b>五元組</b>（協定、來源與目的 IP、來源與目的埠號）計算雜湊值，讓同一條連線固定走同一條路。</p></section>
+<section class="box"><h2>操作：時好時壞的連線</h2><div data-sim="ecmp"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>ping 成功，不代表 TCP 服務可用：可能路徑不同、防火牆阻擋，或埠號沒有服務。</li><li>同樣兩台主機的不同 TCP 連線，也可能走不同路徑。</li><li>連線時好時壞，記下失敗時的來源埠號，是很有用的線索。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["為什麼同一條 TCP 連線要固定走同一條路徑？", ["減少亂序", "節省電力", "隱藏 IP"], 0, "不同路徑的延遲不同，容易造成封包亂序。"], ["ping 正常，網站卻連不上，下一步應該？", ["判定網站沒有問題", "測試該服務的 TCP 埠號"], 1, "ping 使用 ICMP，要另外確認 TCP 服務。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="30-loopback.html">← 127.0.0.1 與 0.0.0.0</a><a class="btn pri" href="32-packet-loss.html">下一課：封包在哪裡遺失？ →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

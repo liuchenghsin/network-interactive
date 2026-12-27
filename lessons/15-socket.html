@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Socket 與四元組｜網路教學</title>
+<meta name="description" content="同一個 443 埠，怎麼同時服務成千上萬人？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="socket">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 15 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 7　連線的建立與結束</p>
+<h1>Socket 與四元組</h1>
+<p class="lead">同一個 443 埠，怎麼同時服務成千上萬人？</p>
+<section class="box"><h2>先認識</h2><p><b>Socket</b> 是作業系統提供給程式的網路介面。程式呼叫它，真正的傳輸工作由<b>核心</b>完成。</p><div class="scroll"><table><tr><th>呼叫</th><th>誰使用</th><th>作用</th></tr><tr><td>bind()</td><td>伺服器</td><td>指定 IP 與埠號</td></tr><tr><td>listen()</td><td>伺服器</td><td>開始接受連線</td></tr><tr><td>connect()</td><td>用戶端</td><td>發起三次握手</td></tr><tr><td>accept()</td><td>伺服器</td><td>取出已完成的連線</td></tr><tr><td>send()／recv()</td><td>雙方</td><td>傳送與接收資料</td></tr></table></div><p>TCP 以<b>四元組</b>區分連線：來源 IP、來源埠號、目的 IP、目的埠號。</p></section>
+<section class="box"><h2>操作：這個封包屬於誰？</h2><div data-sim="demux"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>四元組只要有一項不同，就是不同的連線。</li><li>用戶端通常不必 bind()，核心會自動分配來源埠號。</li><li>伺服器不 bind() 就 listen()，也會得到隨機埠號，但用戶端不知道要連哪裡。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["兩個瀏覽器分頁連到同一個網站，靠什麼區分兩條連線？", ["目的埠號", "來源埠號", "網站的 IP"], 1, "其他三項都相同，只有來源埠號不同。"], ["真正負責傳送 TCP 封包的是？", ["作業系統核心", "瀏覽器畫面", "網路線"], 0, "程式透過 socket 請核心代為處理。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="14-https-case.html">← 整合：第一次連到 HTTPS 網站</a><a class="btn pri" href="16-handshake-queue.html">下一課：三次握手與連線佇列 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

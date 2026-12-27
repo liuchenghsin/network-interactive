@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>緩衝區與流量控制｜網路教學</title>
+<meta name="description" content="send() 成功，代表對方收到了嗎？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="buffer-window">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 19 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 8　資料的切割與流動</p>
+<h1>緩衝區與流量控制</h1>
+<p class="lead">send() 成功，代表對方收到了嗎？</p>
+<section class="box"><h2>先認識</h2><p>每個 TCP socket 都有<b>傳送緩衝區</b>與<b>接收緩衝區</b>。接收端會通告<b>接收視窗</b>，告訴對方還能收多少。</p><div class="scroll"><table><tr><th>機制</th><th>避免什麼</th></tr><tr><td>流量控制</td><td>傳太快，<b>對方</b>來不及收</td></tr><tr><td>壅塞控制</td><td>傳太快，<b>網路</b>塞車</td></tr></table></div></section>
+<section class="box"><h2>操作：把緩衝區塞滿</h2><div data-sim="buffer"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>send() 成功，只代表資料已複製到本機的傳送緩衝區。</li><li>接收視窗為 0 時，傳送端會暫停。</li><li>關閉時傳送緩衝區還有資料，核心通常會先送完再送 FIN。</li><li>亂序到達的資料會先暫存，補齊後才依序交給程式。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["send() 回傳成功，能確定什麼？", ["對方程式已讀取", "資料已交給本機核心", "資料已存檔"], 1, "何時送出、對方何時讀取，都還不確定。"], ["對方的程式太久沒有 recv()，會發生什麼事？", ["接收視窗縮小，甚至變成 0", "DNS 失效", "自動改用 UDP"], 0, "接收緩衝區滿了，就會通知傳送端暫停。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="18-connection-failure.html">← 連不上的四種原因與 RST</a><a class="btn pri" href="20-message-boundary.html">下一課：黏包與訊息邊界 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

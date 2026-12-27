@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTTPS、TLS 與憑證｜網路教學</title>
+<meta name="description" content="怎麼確定對方真的是那個網站？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="tls">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 28 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 11　安全通訊</p>
+<h1>HTTPS、TLS 與憑證</h1>
+<p class="lead">怎麼確定對方真的是那個網站？</p>
+<section class="box"><h2>先認識</h2><p><b>HTTPS = HTTP + TLS</b>。TLS 提供三件事：<b>加密</b>、<b>完整性</b>，以及以憑證<b>驗證網站身分</b>。</p><p>憑證由受信任的憑證機構（CA）簽章，CA 的公開金鑰已內建在系統或瀏覽器中。</p></section>
+<section class="box"><h2>操作：建立加密連線</h2><div data-sim="tls"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>先用非對稱技術驗證身分、協商金鑰，再用對稱加密傳送資料。</li><li>TLS 1.3 每次使用臨時金鑰，日後私密金鑰外洩，也難以解開過去的內容。</li><li>HTTPS 只保護傳輸過程，不保證網站內容可信；釣魚網站也可能有憑證。</li><li>擷取封包也看不到 HTTPS 內容，但 ClientHello 通常仍會顯示網站名稱（SNI）。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["網站只傳公開金鑰、不附憑證，會有什麼風險？", ["下載變慢", "途中的人可以換成自己的公開金鑰", "IP 位址會改變"], 1, "瀏覽器無法判斷公開金鑰是否真的屬於該網站。"], ["TLS 建立完成後，傳送網頁內容主要使用？", ["對稱加密", "非對稱加密", "不加密"], 0, "對稱加密速度快，適合大量資料。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="27-public-key.html">← 公開金鑰的原理</a><a class="btn pri" href="29-ssh.html">下一課：Telnet 與 SSH →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

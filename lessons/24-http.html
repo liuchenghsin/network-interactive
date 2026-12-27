@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>網址、請求與狀態碼｜網路教學</title>
+<meta name="description" content="按下 Enter 後，瀏覽器究竟送出了什麼？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="http">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 24 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 10　網頁與應用層協定</p>
+<h1>網址、請求與狀態碼</h1>
+<p class="lead">按下 Enter 後，瀏覽器究竟送出了什麼？</p>
+<section class="box"><h2>先認識</h2><p>HTTP 請求包含<b>方法、路徑、標頭</b>，有時還有內容。伺服器以<b>狀態碼</b>說明結果。</p><div class="scroll"><table><tr><th>開頭</th><th>意思</th></tr><tr><td>2xx</td><td>成功</td></tr><tr><td>3xx</td><td>重新導向</td></tr><tr><td>4xx</td><td>用戶端的請求有問題</td></tr><tr><td>5xx</td><td>伺服器端處理失敗</td></tr></table></div><p>常見標頭：<b>Cookie</b> 讓伺服器認得同一位使用者，<b>Cache-Control</b> 控制快取，<b>Content-Length</b> 標示內容長度。</p></section>
+<section class="box"><h2>操作：拆解網址</h2><div data-sim="url"></div></section>
+<section class="box"><h2>操作：該回哪個狀態碼？</h2><div data-sim="status"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>GET 用來讀取，POST 常用來提交資料；HEAD 只取回標頭。</li><li>HTTP/1.1 預設保持連線，可重複使用，省去反覆握手。</li><li>no-cache 是「使用前要先確認」，no-store 才是「不要儲存」。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["Cache-Control: no-store 的意思是？", ["可以儲存，但要先確認", "不要儲存這份回應"], 1, "no-cache 才是可以儲存、使用前需確認。"], ["網址中 # 後面的片段會送給伺服器嗎？", ["會", "不會"], 1, "片段只由瀏覽器使用，例如跳到頁面中的某一段。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="23-dns.html">← DNS 階層與快取</a><a class="btn pri" href="25-gateway-502.html">下一課：反向代理與 502、504 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

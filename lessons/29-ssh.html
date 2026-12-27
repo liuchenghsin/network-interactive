@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Telnet 與 SSH｜網路教學</title>
+<meta name="description" content="遠端登入時，途中的人看得到你的密碼嗎？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="ssh">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 29 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 11　安全通訊</p>
+<h1>Telnet 與 SSH</h1>
+<p class="lead">遠端登入時，途中的人看得到你的密碼嗎？</p>
+<section class="box"><h2>先認識</h2><p><b>Telnet</b> 以明文傳送所有內容，包括帳號密碼。<b>SSH</b> 會先建立加密通道，再進行登入。</p><div class="scroll"><table><tr><th>登入方式</th><th>作法</th></tr><tr><td>密碼登入</td><td>密碼在加密通道內傳送</td></tr><tr><td>金鑰登入</td><td>用戶端以私密金鑰簽章，伺服器以公開金鑰驗證；私密金鑰不會離開自己的電腦</td></tr></table></div></section>
+<section class="box"><h2>操作：換個角度，看看途中的人</h2><div data-sim="sniff"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>第一次連線時，應透過可信的管道核對伺服器<b>指紋</b>。</li><li>指紋突然改變，可能是重灌主機，也可能有人冒充，先確認再連線。</li><li>建議使用金鑰登入，並為私密金鑰設定密碼。</li><li>封包擷取練習只能在自己的設備或已取得許可的環境進行。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["SSH 金鑰登入時，私密金鑰會傳給伺服器嗎？", ["會", "不會"], 1, "只傳送簽章，伺服器用先前存放的公開金鑰驗證。"], ["連線到熟悉的主機，卻出現指紋改變的警告，應該？", ["直接輸入 yes", "先向管理者確認原因", "改用 Telnet"], 1, "先確認是否為重灌或更換主機，再決定是否連線。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="28-tls.html">← HTTPS、TLS 與憑證</a><a class="btn pri" href="30-loopback.html">下一課：127.0.0.1 與 0.0.0.0 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

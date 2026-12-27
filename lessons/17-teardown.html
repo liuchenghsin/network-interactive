@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四次揮手與連線狀態｜網路教學</title>
+<meta name="description" content="為什麼關閉連線比建立連線多一步？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="teardown">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 17 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 7　連線的建立與結束</p>
+<h1>四次揮手與連線狀態</h1>
+<p class="lead">為什麼關閉連線比建立連線多一步？</p>
+<section class="box"><h2>先認識</h2><p>TCP 是<b>全雙工</b>，兩個方向各自關閉。一方送出 FIN，只代表「我不再傳資料」，對方可能還有資料要送。</p></section>
+<section class="box"><h2>操作：觀察連線狀態</h2><div data-sim="wave"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>大量 CLOSE_WAIT：檢查<b>本機</b>程式是否忘了 close()。</li><li>TIME_WAIT 是正常狀態，出現在主動關閉的一方。</li><li>被動方沒有資料要送時，ACK 與 FIN 可能合併，看起來像三次揮手。</li><li>close() 關閉收與送；shutdown() 可以只關閉傳送，繼續接收。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["哪一方會進入 TIME_WAIT？", ["主動關閉的一方", "被動關閉的一方", "路由器"], 0, "一般情況下，由先送出 FIN 的一方等待 2MSL。"], ["伺服器有大量 CLOSE_WAIT，應先檢查？", ["對方的網路線", "本機程式有沒有呼叫 close()", "DNS 設定"], 1, "它已收到 FIN，正在等自己的程式關閉連線。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="16-handshake-queue.html">← 三次握手與連線佇列</a><a class="btn pri" href="18-connection-failure.html">下一課：連不上的四種原因與 RST →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

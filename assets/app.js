@@ -161,6 +161,7 @@ function toIp(n){return[24,16,8,0].map(s=>(n>>>s)&255).join('.')}
 function maskOf(p){return p?(0xffffffff<<(32-p))>>>0:0}
 function priv(n){for(const[b,p]of[['10.0.0.0',8],['172.16.0.0',12],['192.168.0.0',16]])if(((n&maskOf(p))>>>0)===toInt(b))return`${b}/${p}`;return''}
 
+if(window.SIM_EXT)Object.assign(SIM,window.SIM_EXT);
 document.querySelectorAll('[data-sim]').forEach(e=>SIM[e.dataset.sim](e));
 const qz=document.getElementById('quiz');
 if(qz){const id=document.body.dataset.lesson,res=document.getElementById('result');renderQuiz(qz,JSON.parse(document.getElementById('quiz-data').textContent),(s,n)=>{store.done(id);res.hidden=false;res.textContent=`完成！答對 ${s} / ${n} 題。`+(s<n?'可以回到上方活動再操作一次，或重新整理頁面重做。':'可以前往下一課了。')})}

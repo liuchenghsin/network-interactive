@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MTU、MSS 與分段｜網路教學</title>
+<meta name="description" content="IP 層已經會分片，TCP 為什麼還要分段？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="mtu-mss">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 21 / 33 課</span></div></header>
+<main>
+<p class="eyebrow">單元 8　資料的切割與流動</p>
+<h1>MTU、MSS 與分段</h1>
+<p class="lead">IP 層已經會分片，TCP 為什麼還要分段？</p>
+<section class="box"><h2>先認識</h2><ul><li><b>MTU</b>：這段鏈路一次能承載的最大 IP 封包，乙太網路常見 1500 位元組。</li><li><b>MSS</b>：一個 TCP 段最多能放多少應用資料，不含標頭。</li></ul><p>常見情況：MSS = 1500 − 20（IP）− 20（TCP）= <b>1460</b>。</p></section>
+<section class="box"><h2>操作：切割資料</h2><div data-sim="segment"></div></section>
+<section class="box"><h2>操作：途中的 MTU 比較小</h2><div data-sim="pmtu"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>TCP 自己分段，遺失時只需重傳那一段。</li><li>UDP 資料太大時由 IP 分片，遺失一片，整份就作廢。</li><li>IPv6 不允許途中的路由器分片。</li><li>封包越小，標頭所占比例越高；越大則越容易受遺失影響。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["MTU 為 1500、標頭沒有選項時，IPv4 的 TCP MSS 是？", ["1500", "1480", "1460"], 2, "扣除 IP 與 TCP 標頭各 20 位元組。"], ["小封包能通，大封包卻一直卡住，可懷疑什麼？", ["路徑 MTU 問題", "DHCP 位址用完", "網址拼錯"], 0, "途中 MTU 較小，且 ICMP 回報被擋，就會出現這種現象。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="20-message-boundary.html">← 黏包與訊息邊界</a><a class="btn pri" href="22-dhcp.html">下一課：DHCP 如何取得 IP →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–4 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/advanced.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>
