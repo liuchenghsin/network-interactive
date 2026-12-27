@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARP：由 IP 查 MAC｜網路教學</title>
+<meta name="description" content="知道對方的 IP，還要知道 MAC 才能送出訊框。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="arp">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 9 / 14 課</span></div></header>
+<main>
+<p class="eyebrow">單元 4　區域網路</p>
+<h1>ARP：由 IP 查 MAC</h1>
+<p class="lead">知道對方的 IP，還要知道 MAC 才能送出訊框。</p>
+<section class="box"><h2>先認識</h2><p>主機先查 ARP 快取。沒有紀錄時，就在所在的廣播域內<b>廣播</b>詢問，擁有該 IP 的設備以<b>單播</b>回覆。</p></section>
+<section class="box"><h2>操作：ARP 查的是誰？</h2><div data-sim="arp"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>目的在同網段：查目的設備的 MAC。</li><li>目的在外部網路：查預設閘道的 MAC。</li><li>IPv6 不使用 ARP，改用鄰居探索協定（NDP）。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["電腦連到外部網站，ARP 會查誰的 MAC？", ["網站伺服器", "預設閘道", "DNS 伺服器"], 1, "廣播不會跨越路由器，所以查的是同網段的預設閘道。"], ["ARP 詢問通常以什麼方式傳送？", ["單播", "廣播"], 1, "還不知道對方的 MAC，所以要問整個廣播域。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="08-hub-switch.html">← 集線器與交換機</a><a class="btn pri" href="10-router.html">下一課：路由器與家庭網路 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–2 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

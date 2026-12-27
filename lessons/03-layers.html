@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCP/IP 四層與 OSI 七層｜網路教學</title>
+<meta name="description" content="把複雜的工作分層，每一層只處理自己的問題。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="layers">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 3 / 14 課</span></div></header>
+<main>
+<p class="eyebrow">單元 1　認識網路</p>
+<h1>TCP/IP 四層與 OSI 七層</h1>
+<p class="lead">把複雜的工作分層，每一層只處理自己的問題。</p>
+<section class="box"><h2>先認識</h2><p>TCP/IP 分四層，OSI 分七層。OSI 的應用、表現、會議層，大致對應 TCP/IP 的應用層；資料鏈結層與實體層，大致對應網路介面層。</p></section>
+<section class="box"><h2>操作：協定分類</h2><div data-sim="layers"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>應用層：應用程式之間的通訊服務。</li><li>傳輸層：端對端傳送。　網路層：定址與路由。</li><li>網路介面層：同一段鏈路上的傳輸。本教材把 ARP 歸在這一層。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["負責定址與路由的是哪一層？", ["應用層", "傳輸層", "網路層"], 2, "IP 就在網路層。"], ["OSI 的表現層大致對應 TCP/IP 的哪一層？", ["應用層", "網路層", "網路介面層"], 0, "OSI 5～7 層大致對應 TCP/IP 應用層。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="02-ip-mac-port.html">← IP、MAC 與 Port</a><a class="btn pri" href="04-encapsulation.html">下一課：封裝與解封裝 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–2 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

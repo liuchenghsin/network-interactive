@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>用 Wireshark 判讀封包｜網路教學</title>
+<meta name="description" content="從封包順序與時間差，推測問題出在哪裡。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="wireshark">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 13 / 14 課</span></div></header>
+<main>
+<p class="eyebrow">單元 6　診斷與整合</p>
+<h1>用 Wireshark 判讀封包</h1>
+<p class="lead">從封包順序與時間差，推測問題出在哪裡。</p>
+<section class="box"><h2>先認識</h2><p>Wireshark 會擷取<b>指定介面能觀察到</b>的封包。常用功能：以 <span class="mono">tcp.stream eq 0</span> 篩選單一連線，再用 Flow Graph 觀察順序。</p><ul><li><b>SYN 重傳</b>：封包可能遺失或被丟棄</li><li><b>RST</b>：連線被拒絕或重置</li><li><b>FIN</b>：一方結束傳送</li></ul><p><b>請只擷取自己的設備，或已取得許可的網路。</b></p></section>
+<section class="box"><h2>操作：封包偵探</h2><div data-sim="shark"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>交換式網路中，即使開啟混雜模式，也未必看得到其他設備間的流量。</li><li>HTTPS 的內容通常無法直接讀取。</li><li>單端紀錄不足以斷定故障位置，最好兩端都擷取比對。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["只看到 SYN 一再重傳，最合理的推測是？", ["網頁內容太大", "SYN 或回覆遺失、被丟棄", "連線已正常關閉"], 1, "一直沒有收到 SYN+ACK，所以持續重傳。"], ["RST 與 FIN 的差別是？", ["RST 是拒絕或重置，FIN 是正常結束傳送", "兩者完全相同"], 0, "FIN 是有秩序的結束，RST 會立即中止連線。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="12-icmp.html">← Ping 與 Traceroute</a><a class="btn pri" href="14-https-case.html">下一課：整合：第一次連到 HTTPS 網站 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–2 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

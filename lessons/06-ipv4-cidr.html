@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IPv4、CIDR 與私有位址｜網路教學</title>
+<meta name="description" content="斜線後的數字，決定哪些位元屬於網路。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="ipv4-cidr">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 6 / 14 課</span></div></header>
+<main>
+<p class="eyebrow">單元 3　位址與子網路</p>
+<h1>IPv4、CIDR 與私有位址</h1>
+<p class="lead">斜線後的數字，決定哪些位元屬於網路。</p>
+<section class="box"><h2>先認識</h2><p>IPv4 共 32 位元。<span class="mono">/24</span> 表示前 24 位元是網路，後 8 位元是主機。拖動滑桿，觀察網路範圍怎麼變化。</p></section>
+<section class="box"><h2>操作：CIDR 計算器</h2><div data-sim="cidr"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>前綴越長，每個子網路可用的主機越少。</li><li>私有位址：10.0.0.0/8、172.16.0.0/12、192.168.0.0/16。</li><li>A、B、C 分級是歷史作法，1993 年起改用 CIDR，可依需求選擇長度。</li><li>IPv6 有 128 位元，位址數量遠多於 IPv4。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["下列哪一個是私有 IPv4 位址？", ["8.8.8.8", "1.1.1.1", "172.32.1.1", "192.168.1.100"], 3, "172.16.0.0/12 只到 172.31.255.255，所以 172.32.1.1 不是私有位址。"], ["/24 的子網路有多少個可用主機位址？", ["256", "254", "24"], 1, "2 的 8 次方是 256，扣除網路位址與廣播位址，剩 254。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="05-tcp-udp.html">← TCP 與 UDP</a><a class="btn pri" href="07-network-settings.html">下一課：遮罩、閘道、DHCP 與 DNS →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–2 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

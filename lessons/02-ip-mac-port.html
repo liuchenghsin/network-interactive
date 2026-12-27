@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IP、MAC 與 Port｜網路教學</title>
+<meta name="description" content="一份資料要送對地方，需要回答三個不同的問題。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="ip-mac-port">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 2 / 14 課</span></div></header>
+<main>
+<p class="eyebrow">單元 1　認識網路</p>
+<h1>IP、MAC 與 Port</h1>
+<p class="lead">一份資料要送對地方，需要回答三個不同的問題。</p>
+<section class="box"><h2>先認識</h2><div class="scroll"><table><tr><th>名稱</th><th>回答的問題</th><th>類比</th></tr><tr><td>IP 位址</td><td>最終目的地在哪裡？</td><td>門牌號碼</td></tr><tr><td>MAC 位址</td><td>這一段鏈路要交給誰？</td><td>下一站轉運點</td></tr><tr><td>Port 埠號</td><td>要交給哪個服務？</td><td>收件人房號</td></tr></table></div></section>
+<section class="box"><h2>操作：這是誰的工作？</h2><div data-sim="classify"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>IP 識別網路介面，用於跨網路定址；一台設備可以有多個 IP。</li><li>MAC 用在同一段鏈路，經過路由器後，訊框的來源與目的 MAC 會改變。</li><li>埠號區分同一台主機上的不同服務。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["封包經過路由器前往外部網站，哪一項會在每段鏈路更換？", ["目的埠號", "訊框的目的 MAC", "網站的 IP"], 1, "每段鏈路都有不同的接收者，所以路由器會重新封裝訊框。"], ["同一台伺服器同時提供網頁與 SSH，靠什麼區分？", ["Port", "MAC", "網路線"], 0, "HTTPS 常用 443，SSH 常用 22。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="01-network-protocol.html">← 網路與通訊協定</a><a class="btn pri" href="03-layers.html">下一課：TCP/IP 四層與 OSI 七層 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–2 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

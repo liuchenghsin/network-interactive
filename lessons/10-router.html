@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路由器與家庭網路｜網路教學</title>
+<meta name="description" content="路由器查看目的 IP，為封包選擇下一站。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="router">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 10 / 14 課</span></div></header>
+<main>
+<p class="eyebrow">單元 5　跨越網路</p>
+<h1>路由器與家庭網路</h1>
+<p class="lead">路由器查看目的 IP，為封包選擇下一站。</p>
+<section class="box"><h2>先認識</h2><p>家中常見的順序是：<b>網際網路 → 光纖終端（ONT）→ 路由器 → 交換機／無線 AP → 設備</b>。ONT 負責光電轉換，路由器負責跨網路轉發；許多家用設備會把它們整合在同一台。</p></section>
+<section class="box"><h2>操作：替封包選路</h2><div data-sim="route"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>有多條路由符合時，選前綴最長的一條。</li><li>都不符合時，採用預設路由 0.0.0.0/0。</li><li>集線器複製訊號、交換機看 MAC、路由器看 IP。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["路由器主要依據什麼決定轉發方向？", ["來源 MAC", "目的 IP 與路由表", "網路線顏色"], 1, "路由器在網路層工作。"], ["ONT 的主要工作是什麼？", ["光電轉換", "分配網域名稱", "加密網頁"], 0, "它把光纖訊號轉成設備可用的電訊號。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="09-arp.html">← ARP：由 IP 查 MAC</a><a class="btn pri" href="11-nat.html">下一課：NAT、NAPT 與內網穿透 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–2 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

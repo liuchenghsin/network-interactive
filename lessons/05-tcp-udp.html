@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCP 與 UDP｜網路教學</title>
+<meta name="description" content="資料在途中遺失時，兩種協定的反應不同。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="tcp-udp">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 5 / 14 課</span></div></header>
+<main>
+<p class="eyebrow">單元 2　資料如何傳送</p>
+<h1>TCP 與 UDP</h1>
+<p class="lead">資料在途中遺失時，兩種協定的反應不同。</p>
+<section class="box"><h2>先認識</h2><p><b>TCP</b> 先以三次握手同步雙方的初始序號，並協商連線參數，再提供重傳與依序交付。<b>UDP</b> 不先握手，負擔較小，但協定本身不保證送達或順序。</p></section>
+<section class="box"><h2>操作：讓封包遺失</h2><div data-sim="tcpudp"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>需要完整依序的資料（如檔案傳輸）適合 TCP。</li><li>即時語音常用 UDP：遲到的資料，重傳也沒有用了。</li><li>UDP 不一定比較快，實際速度仍受網路環境影響。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["希望檔案完整且依序交付，適合哪個協定？", ["UDP", "TCP", "ARP", "ICMP"], 1, "TCP 提供重傳與依序交付。"], ["三次握手的正確順序是？", ["SYN → ACK → SYN+ACK", "SYN → SYN+ACK → ACK", "ACK → SYN → SYN+ACK"], 1, "用戶端先送 SYN，伺服器回 SYN+ACK，用戶端再送 ACK。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="04-encapsulation.html">← 封裝與解封裝</a><a class="btn pri" href="06-ipv4-cidr.html">下一課：IPv4、CIDR 與私有位址 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–2 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

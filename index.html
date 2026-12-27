@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>網路教學｜互動教材</title>
+<meta name="description" content="依學習順序編排的網路基礎互動教材">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top"><div class="in"><a href="./">網路教學</a><span>互動教材</span></div></header>
+<main>
+<h1>網路教學：從一支手機到整個網際網路</h1>
+<p class="lead">六個單元、14 課，依學習順序排列。每課先看重點，再動手操作，最後用小測驗確認。</p>
+<div class="box"><b id="count"></b><progress id="bar" value="0" max="1" aria-label="學習進度"></progress><div class="row"><a class="btn pri" id="start" href="lessons/01-network-protocol.html">從第 1 課開始</a></div></div>
+<div id="path">
+<section class="unit"><p class="eyebrow">單元 1</p><h2>認識網路</h2><p>先弄清楚網路要解決什麼問題，以及各種位址的分工。</p><ol>
+<li><a href="lessons/01-network-protocol.html" data-id="network-protocol"><span class="no">1</span><span><b>網路與通訊協定</b>手機連上 Wi-Fi，為什麼還是打不開網頁？</span><span class="done"></span></a></li>
+<li><a href="lessons/02-ip-mac-port.html" data-id="ip-mac-port"><span class="no">2</span><span><b>IP、MAC 與 Port</b>一份資料要送對地方，需要回答三個不同的問題。</span><span class="done"></span></a></li>
+<li><a href="lessons/03-layers.html" data-id="layers"><span class="no">3</span><span><b>TCP/IP 四層與 OSI 七層</b>把複雜的工作分層，每一層只處理自己的問題。</span><span class="done"></span></a></li>
+</ol></section>
+<section class="unit"><p class="eyebrow">單元 2</p><h2>資料如何傳送</h2><p>看資料怎麼一層層包裝，再選擇合適的傳送方式。</p><ol>
+<li><a href="lessons/04-encapsulation.html" data-id="encapsulation"><span class="no">4</span><span><b>封裝與解封裝</b>傳送端逐層加上標頭，接收端再逐層移除。</span><span class="done"></span></a></li>
+<li><a href="lessons/05-tcp-udp.html" data-id="tcp-udp"><span class="no">5</span><span><b>TCP 與 UDP</b>資料在途中遺失時，兩種協定的反應不同。</span><span class="done"></span></a></li>
+</ol></section>
+<section class="unit"><p class="eyebrow">單元 3</p><h2>位址與子網路</h2><p>學會判斷兩台設備是否在同一個網路。</p><ol>
+<li><a href="lessons/06-ipv4-cidr.html" data-id="ipv4-cidr"><span class="no">6</span><span><b>IPv4、CIDR 與私有位址</b>斜線後的數字，決定哪些位元屬於網路。</span><span class="done"></span></a></li>
+<li><a href="lessons/07-network-settings.html" data-id="network-settings"><span class="no">7</span><span><b>遮罩、閘道、DHCP 與 DNS</b>電腦怎麼決定直接送達，還是交給閘道？</span><span class="done"></span></a></li>
+</ol></section>
+<section class="unit"><p class="eyebrow">單元 4</p><h2>區域網路</h2><p>在同一個網路裡，設備如何找到彼此。</p><ol>
+<li><a href="lessons/08-hub-switch.html" data-id="hub-switch"><span class="no">8</span><span><b>集線器與交換機</b>同樣連接四台電腦，送資料的方式卻很不同。</span><span class="done"></span></a></li>
+<li><a href="lessons/09-arp.html" data-id="arp"><span class="no">9</span><span><b>ARP：由 IP 查 MAC</b>知道對方的 IP，還要知道 MAC 才能送出訊框。</span><span class="done"></span></a></li>
+</ol></section>
+<section class="unit"><p class="eyebrow">單元 5</p><h2>跨越網路</h2><p>資料如何離開家裡，抵達另一個網路。</p><ol>
+<li><a href="lessons/10-router.html" data-id="router"><span class="no">10</span><span><b>路由器與家庭網路</b>路由器查看目的 IP，為封包選擇下一站。</span><span class="done"></span></a></li>
+<li><a href="lessons/11-nat.html" data-id="nat"><span class="no">11</span><span><b>NAT、NAPT 與內網穿透</b>一個公有 IP，怎麼讓全家同時上網？</span><span class="done"></span></a></li>
+</ol></section>
+<section class="unit"><p class="eyebrow">單元 6</p><h2>診斷與整合</h2><p>用工具找出問題，再把所有觀念串起來。</p><ol>
+<li><a href="lessons/12-icmp.html" data-id="icmp"><span class="no">12</span><span><b>Ping 與 Traceroute</b>沒有收到回覆，就代表伺服器關機了嗎？</span><span class="done"></span></a></li>
+<li><a href="lessons/13-wireshark.html" data-id="wireshark"><span class="no">13</span><span><b>用 Wireshark 判讀封包</b>從封包順序與時間差，推測問題出在哪裡。</span><span class="done"></span></a></li>
+<li><a href="lessons/14-https-case.html" data-id="https-case"><span class="no">14</span><span><b>整合：第一次連到 HTTPS 網站</b>把前面學過的內容，排成一次完整的連線。</span><span class="done"></span></a></li>
+</ol></section>
+</div>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–2 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

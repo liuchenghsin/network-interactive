@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>集線器與交換機｜網路教學</title>
+<meta name="description" content="同樣連接四台電腦，送資料的方式卻很不同。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="hub-switch">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 8 / 14 課</span></div></header>
+<main>
+<p class="eyebrow">單元 4　區域網路</p>
+<h1>集線器與交換機</h1>
+<p class="lead">同樣連接四台電腦，送資料的方式卻很不同。</p>
+<section class="box"><h2>先認識</h2><ul><li><b>集線器（實體層）</b>：不讀位址，把訊號複製到其他所有埠。</li><li><b>交換機（資料鏈結層）</b>：從<b>來源 MAC</b> 學習，依<b>目的 MAC</b> 轉發。</li><li><b>單播</b>給一台，<b>廣播</b>給同一廣播域的全部設備，<b>多播</b>給特定群組。</li></ul><p><b>兩台電腦直接相連：</b>傳統設備通常需要交叉線；啟用 Auto MDI-X 後，直通線通常也能使用。</p></section>
+<section class="box"><h2>操作：觀察 MAC 位址表</h2><div data-sim="lan"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>交換機查不到目的 MAC 時，會泛洪到來源以外的所有埠。</li><li>集線器各埠共用頻寬（半雙工），容易碰撞；交換機在全雙工模式下不會碰撞。</li><li>複製訊號不等於廣播：廣播是指目的位址為所有設備的訊框。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["交換機根據什麼學習設備所在的埠？", ["來源 MAC", "目的 MAC", "來源 IP", "目的 IP"], 0, "從收到的訊框讀取來源 MAC，並記下是從哪個埠進來。"], ["兩台現代電腦直接相連，一定要用交叉線嗎？", ["一定要", "不一定"], 1, "啟用 Auto MDI-X 時，通常可使用直通線。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="07-network-settings.html">← 遮罩、閘道、DHCP 與 DNS</a><a class="btn pri" href="09-arp.html">下一課：ARP：由 IP 查 MAC →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–2 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

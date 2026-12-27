@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遮罩、閘道、DHCP 與 DNS｜網路教學</title>
+<meta name="description" content="電腦怎麼決定直接送達，還是交給閘道？">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="network-settings">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 7 / 14 課</span></div></header>
+<main>
+<p class="eyebrow">單元 3　位址與子網路</p>
+<h1>遮罩、閘道、DHCP 與 DNS</h1>
+<p class="lead">電腦怎麼決定直接送達，還是交給閘道？</p>
+<section class="box"><h2>先認識</h2><div class="scroll"><table><tr><th>設定</th><th>功能</th><th>比喻</th></tr><tr><td>DHCP</td><td>自動分配網路設定</td><td>分配座位</td></tr><tr><td>子網路遮罩</td><td>判斷是否在同一子網路</td><td>社區範圍</td></tr><tr><td>預設閘道</td><td>沒有更明確路由時的下一站</td><td>社區出口</td></tr><tr><td>DNS</td><td>查詢網域名稱對應的 IP</td><td>通訊錄</td></tr></table></div></section>
+<section class="box"><h2>操作：少一項會怎樣？</h2><div data-sim="dhcp"></div></section>
+<section class="box"><h2>操作：直接送，還是交給閘道？</h2><div data-sim="gateway"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>先用遮罩算出雙方的網路位址，再比較是否相同。</li><li>目的在其他子網路時，交給預設閘道。</li></ul></section>
+<section class="box"><h2>小測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["能用 IP 連線，卻不能用網址，最可能是哪項有問題？", ["DNS", "子網路遮罩", "網路線"], 0, "網址需要 DNS 轉成 IP。"], ["192.168.1.10/24 要連到 192.168.2.10，應先送給誰？", ["192.168.2.10", "預設閘道", "DNS 伺服器"], 1, "兩者的網路位址不同，所以交給預設閘道。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="06-ipv4-cidr.html">← IPv4、CIDR 與私有位址</a><a class="btn pri" href="08-hub-switch.html">下一課：集線器與交換機 →</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–2 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

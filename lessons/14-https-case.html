@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>整合：第一次連到 HTTPS 網站｜網路教學</title>
+<meta name="description" content="把前面學過的內容，排成一次完整的連線。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body data-lesson="https-case">
+<header class="top"><div class="in"><a href="../">網路教學</a><span>第 14 / 14 課</span></div></header>
+<main>
+<p class="eyebrow">單元 6　診斷與整合</p>
+<h1>整合：第一次連到 HTTPS 網站</h1>
+<p class="lead">把前面學過的內容，排成一次完整的連線。</p>
+<section class="box"><h2>先認識</h2><p>你在瀏覽器輸入網址並按下 Enter。封包會經過電腦、交換機、家用路由器、網際網路，最後抵達網站。請排出背後的步驟。</p></section>
+<section class="box"><h2>操作：排出正確順序</h2><div data-sim="https"></div></section>
+<section class="box key"><h2>本課重點</h2><ul><li>本例使用 TCP；HTTP/3 改用以 UDP 為基礎的 QUIC。</li><li>實際連線可能使用快取，因此省略部分步驟。</li></ul></section>
+<section class="box"><h2>總測驗</h2><div id="quiz"></div><p id="result" class="msg good" role="status" hidden></p></section>
+<script type="application/json" id="quiz-data">[["連線到外部 DNS 伺服器之前，為什麼可能要先做 ARP？", ["查網站的 MAC", "查預設閘道的 MAC", "查網站的 IP"], 1, "要先知道閘道的 MAC，封包才能離開區域網路。"], ["路由器做 NAPT 時，會改寫什麼？", ["網頁文字", "來源 IP 與埠號", "網站網址"], 1, "送出時改寫來源 IP 與埠號，回覆時再依對映轉回。"], ["交換機轉發訊框時主要看什麼？", ["目的 MAC", "網址", "TTL"], 0, "交換機依目的 MAC 查表轉發。"], ["用什麼讓 HTTPS 的內容不易被偷看？", ["NAT", "TLS", "DHCP"], 1, "TLS 提供加密，並驗證網站身分。"], ["172.20.61.69/20 的網路位址是？", ["172.20.61.0", "172.20.48.0", "172.20.0.0"], 1, "第三組 61 保留前 4 位元後是 48。"], ["Hub 收到訊號後會怎麼做？", ["查 MAC 後送到一個埠", "複製到其他所有埠", "查路由表"], 1, "Hub 在實體層運作，不讀位址。"]]</script>
+<nav class="nav" aria-label="課程導覽"><a class="btn" href="13-wireshark.html">← 用 Wireshark 判讀封包</a><a class="btn pri" href="../">回到課程首頁</a></nav>
+</main>
+<footer>內容整理自林兆倫《趣味网络图解：从基础到应用》第 1–2 章，文字與互動圖解為教學用途重新編寫。</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
